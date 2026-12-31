@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bratz Gacha: Вайфу-коллекция</title>
+<meta name="claude:search" content="Фан-игра гача с коллекционными карточками в розово-серебряной эстетике Y2K. Крутите по 1 или 5 раз, собирайте 14 карт разной редкости и смотрите их в коллекции.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Pacifico&family=Unbounded:wght@700;900&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Nunito,system-ui,sans-serif;color:#fff;min-height:100vh;background:radial-gradient(circle at 15% 10%,#ff7ad9 0,transparent 40%),radial-gradient(circle at 90% 30%,#8ad8ff55 0,transparent 40%),linear-gradient(170deg,#4a0a52,#24063a 55%,#5c0b46) fixed}
+button{font-family:inherit;color:inherit;border:0;cursor:pointer;background:none}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.app{max-width:460px;margin:0 auto;padding:14px 14px 96px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.pill{background:linear-gradient(#fff,#d9d3e8 55%,#fff);color:#8a1269;border-radius:99px;padding:8px 14px;font-weight:900;font-size:14px;box-shadow:0 0 14px #ff5fd0aa}
+.gift{background:linear-gradient(#ff9be3,#e8209d);color:#fff;border:2px solid #fff}
+.banner{position:relative;overflow:hidden;border-radius:28px;padding:22px 12px 16px;text-align:center;border:3px solid #fff;box-shadow:0 0 30px #ff4fcf99,inset 0 0 40px #fff6;background:linear-gradient(120deg,#ff5cc8,#b98cff,#8ee6ff,#ffd1f3,#ff5cc8);background-size:300% 300%;animation:holo 8s ease infinite}
+.banner:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#fff8 50%,transparent 60%);transform:translateX(-100%);animation:shine 4s infinite;pointer-events:none}
+@keyframes holo{50%{background-position:100% 50%}}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+.logo{font-family:Pacifico,cursive;font-size:clamp(40px,13vw,58px);line-height:1.15;text-shadow:0 3px 0 #c4127f,0 0 20px #fff}
+.sub{font-family:Unbounded,sans-serif;font-weight:900;font-size:15px;color:#5a0848;background:#ffffffd9;border-radius:99px;display:inline-block;padding:6px 14px;margin-top:6px}
+.fan{display:flex;justify-content:center;margin:20px 0 6px}
+.fan>div{width:31%;margin:0 -2%}
+.fan>div:nth-child(1){transform:rotate(-9deg) translateY(12px)}
+.fan>div:nth-child(2){z-index:1;transform:scale(1.08)}
+.fan>div:nth-child(3){transform:rotate(9deg) translateY(12px)}
+.pity{margin:14px 2px;font-size:13px;font-weight:800}
+.bar{height:12px;border-radius:9px;background:#0006;border:1px solid #fff8;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff6fd0,#c58bff,#ffd86b);transition:width .4s}
+.pulls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big{padding:16px 6px;border-radius:22px;font-family:Unbounded,sans-serif;font-weight:900;font-size:16px;border:3px solid #fff;background:linear-gradient(#ffb1ea,#ff2fae 50%,#c70f86);box-shadow:0 6px 0 #7c0a55,0 0 22px #ff5fd0}
+.big.alt{background:linear-gradient(#d9c2ff,#9b5cff 50%,#6522c9);box-shadow:0 6px 0 #3c1285,0 0 22px #a978ff}
+.big small{display:block;font-family:Nunito,sans-serif;font-size:12px;margin-top:4px}
+.big:active:not(:disabled){transform:translateY(4px)}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:min(440px,calc(100% - 16px));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#fff;border-radius:24px;padding:5px;box-shadow:0 0 24px #ff5fd0;z-index:5}
+.tabs button{color:#8a1269;font-weight:900;font-size:12px;padding:8px 2px;border-radius:19px;line-height:1.25}
+.tabs button[aria-current=page]{background:linear-gradient(#ff8bdc,#d91892);color:#fff}
+h2{font-family:Unbounded,sans-serif;font-size:18px;margin:4px 0 14px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.cell{position:relative;text-align:center;font-size:11px;font-weight:800;min-width:0}
+.card{position:relative;width:100%;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background:#1b0428;border:3px solid var(--c);box-shadow:0 0 14px var(--c)}
+.card img{width:100%;height:100%;object-fit:contain;display:block}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:4px;text-align:center;font-weight:900;font-size:12px;background:linear-gradient(150deg,var(--c),#3a0b4d 60%,var(--c))}
+.ph b{font-size:30px}
+.back{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Pacifico,cursive;font-size:36px;background:repeating-linear-gradient(45deg,#ff77d0 0 10px,#e9e4f5 10px 20px,#b79cff 20px 30px);border-color:#fff;text-shadow:0 2px 6px #8a1269,0 0 10px #8a1269}
+.back.sec{background:radial-gradient(circle,#3a2b05,#050305 70%);border-color:#e8b93c;color:#ffd86b;box-shadow:0 0 14px #e8b93c99;text-shadow:0 0 12px #ffd86b}
+.cnt{position:absolute;right:4px;top:4px;background:#fff;color:#8a1269;border-radius:9px;padding:1px 6px}
+.badge{display:inline-block;border-radius:99px;padding:5px 14px;font-weight:900;font-size:13px;background:var(--c);color:#1b0428;border:2px solid #fff;box-shadow:0 0 16px var(--c)}
+.badge.secret{background:linear-gradient(90deg,#ff6ad5,#ffe66d,#6dffb8,#6dc8ff,#c58bff)}
+.row{display:flex;align-items:center;gap:10px;background:#ffffff17;border:1px solid #fff4;border-left:6px solid var(--c);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-weight:800;font-size:14px}
+.row span{margin-left:auto;text-align:right;white-space:nowrap}
+.row small{display:block;color:var(--c);font-size:12px}
+.note{font-size:12px;line-height:1.5;opacity:.85;margin:12px 4px}
+.link{text-decoration:underline;font-weight:800;font-size:12px;display:block;margin:16px auto}
+.over{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:radial-gradient(circle,#4b0d5e,#0d0216 75%);overflow:auto}
+.full{width:min(88vw,380px,calc((100vh - 210px) * .667));flex:none}
+.full .ph{font-size:22px}.full .ph b{font-size:70px}
+.name{font-family:Unbounded,sans-serif;font-weight:900;font-size:19px;text-align:center}
+.act{padding:12px 30px;border-radius:99px;background:linear-gradient(#ff9be3,#e8209d);border:2px solid #fff;font-weight:900;font-size:16px}
+.pop{animation:pop .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.3) rotateY(90deg);opacity:0}}
+.sky{position:absolute;inset:0;overflow:hidden}
+.fall{position:absolute;left:50%;top:42%;font-size:110px;line-height:1;color:#fff;text-shadow:0 0 20px var(--c),0 0 50px var(--c),0 0 90px var(--c);animation:fall 1.7s cubic-bezier(.45,0,.8,.6) forwards}
+@keyframes fall{0%{transform:translate(80%,-75vh) rotate(0) scale(.4)}75%{transform:translate(-50%,-50%) rotate(540deg) scale(1)}100%{transform:translate(-50%,-50%) rotate(720deg) scale(2.2)}}
+.halo{position:absolute;left:50%;top:42%;width:300px;height:300px;margin:-150px;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 68%);animation:pulse .6s infinite alternate}
+.halo.secret{background:conic-gradient(#ff3db4,#ffe66d,#4dffa6,#4dc3ff,#b36bff,#ff3db4);filter:blur(30px);animation:spin 1.2s linear infinite}
+@keyframes pulse{to{transform:scale(1.35)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;animation:flash .5s 1.55s forwards;pointer-events:none}
+@keyframes flash{50%{opacity:1}100%{opacity:1}}
+.conf{position:fixed;top:-20px;width:9px;height:15px;z-index:30;pointer-events:none;animation:conf linear infinite}
+@keyframes conf{to{transform:translateY(105vh) rotate(720deg)}}
+.tw{position:fixed;pointer-events:none;color:#fff;text-shadow:0 0 8px #ff8be0;animation:tw 2.4s infinite alternate}
+@keyframes tw{from{opacity:.15;transform:scale(.6)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.conf,.flash{display:none}.fall{transform:translate(-50%,-50%)}}
+</style>
+</head>
+<body>
+<div id="root"><p style="text-align:center;padding:40px">Загрузка…</p></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/htm/3.1.1/htm.umd.js"></script>
+<script>
+const {useState,useEffect}=React;
+const html=htm.bind(React.createElement);
+const R=[
+ {n:"Обычная",e:"Common",p:35,c:"#d9dee8"},
+ {n:"Необычная",e:"Uncommon",p:25,c:"#ff6fc4"},
+ {n:"Редкая",e:"Rare",p:20,c:"#5fd0ff"},
+ {n:"Эпическая",e:"Epic",p:12,c:"#b57bff"},
+ {n:"Легендарная",e:"Legendary",p:5,c:"#ffcb3d"},
+ {n:"Секретная",e:"Secret Rare",p:3,c:"#ff4fd8"}
+];
+const U="https://i.postimg.cc/";
+const CARDS=[
+ ["Руа",0,"bvYvZMh2/5310145862694544659.jpg"],
+ ["Амала",0,"1zW3wHm4/5310145862694544658.jpg"],
+ ["Эш",1,"jjqjD9bD/5310145862694544657.jpg"],
+ ["Мина",1,"4N9dhVhZ/mina-04.jpg"],
+ ["Рене",2,"c4gKMP27/renee-05.jpg"],
+ ["Чха Йе Рён",2,"zXbLS44m/yeryeon-06.jpg"],
+ ["Мёрси",2,"6qhMHy8w/mercy-07-jpg.jpg"],
+ ["Госпожа Рассвет",3,"nhPWm98r/5310145862694544652.jpg"],
+ ["Джудит",3,"W1HyZqRh/5310145862694544651.jpg"],
+ ["Элиза",4,"28TMzX2h/5310145862694544650.jpg"],
+ ["Бонна",5,"KY98BNG0/5310145862694544660.jpg"],
+ ["Эми",5,"d14tR9Jx/5310145862694544661.jpg"],
+ ["Лиззи Хартс",5,"NfcMmL8Y/lizzie-secrets.jpg"],
+ ["Господин Никто",5,"5NdHgsJx/nobody-secrets.jpg"]
+].map(([name,r,path],id)=>({id,name,r,url:U+path,num:id<10?"#"+String(id+1).padStart(2,"0")+"/10":"SP-0"+(id-9)}));
+
+const KEY="bratz-gacha-v1";
+const START={spins:15,owned:{},pity:0};
+function load(){
+ try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.spins==="number"&&s.owned)return s}catch(e){}
+ return START;
+}
+function pick(items,weight){
+ let x=Math.random()*items.reduce((a,i)=>a+weight(i),0);
+ for(const i of items){x-=weight(i);if(x<0)return i}
+ return items[items.length-1];
+}
+/* pity = круток подряд без эпической и выше; новые карты внутри редкости весят в 4 раза больше */
+function roll(state,n){
+ const owned={...state.owned};let pity=state.pity;const got=[];
+ for(let k=0;k<n;k++){
+  const pool=pity>=9?[3,4,5]:[0,1,2,3,4,5];
+  const r=pick(pool,i=>R[i].p);
+  const card=pick(CARDS.filter(c=>c.r===r),c=>owned[c.id]?1:4);
+  got.push({card,isNew:!owned[card.id]});
+  owned[card.id]=(owned[card.id]||0)+1;
+  pity=r>=3?0:pity+1;
+ }
+ return {state:{spins:state.spins-n,owned,pity},got};
+}
+
+function Face({card}){
+ const [bad,setBad]=useState(false);
+ useEffect(()=>setBad(false),[card.id]);
+ return html`<div className="card" style=${{"--c":R[card.r].c}}>
+  ${bad?html`<div className="ph"><b>${card.r===5?"✦":"♥"}</b>${card.name}</div>`
+  :html`<img key=${card.id} src=${card.url} alt=${card.name} referrerPolicy="no-referrer" onError=${()=>setBad(true)}/>`}
+ </div>`;
+}
+const Badge=({r})=>html`<span className=${"badge"+(r===5?" secret":"")} style=${{"--c":R[r].c}}>${R[r].n} · ${R[r].e}</span>`;
+function Confetti(){
+ const cols=["#ff3db4","#ffe66d","#4dffa6","#4dc3ff","#b36bff","#fff"];
+ return Array.from({length:70},(_,i)=>html`<i key=${i} className="conf" style=${{left:(i*37%100)+"%",background:cols[i%6],animationDuration:(2+(i%7)*.35)+"s",animationDelay:((i%11)*.18)+"s"}}/>`);
+}
+
+function Pull({got,onClose}){
+ const [step,setStep]=useState(-1); /* -1 анимация, 0..n-1 карты, n итог */
+ const best=Math.max(...got.map(g=>g.card.r));
+ useEffect(()=>{if(step===-1){const t=setTimeout(()=>setStep(0),2050);return ()=>clearTimeout(t)}},[step]);
+ if(step===-1)return html`<div className="over" role="dialog" aria-label="Крутка" onClick=${()=>setStep(0)}>
+  <div className="sky" style=${{"--c":R[best].c}}>
+   <div className=${"halo"+(best===5?" secret":"")}/>
+   <div className="fall">${best>=3?"✦":"★"}</div>
+   <div className="flash"/>
+  </div>
+  ${best===5&&html`<${Confetti}/>`}
+  <p style=${{position:"absolute",bottom:30,fontWeight:800}}>Нажмите, чтобы пропустить</p>
+ </div>`;
+ if(step>=got.length)return html`<div className="over" role="dialog" aria-label="Итог крутки">
+  <div className="name">Ваши карты ♡</div>
+  <div className="grid" style=${{width:"min(100%,420px)"}}>
+   ${got.map((g,i)=>html`<div className="cell" key=${i}><${Face} card=${g.card}/><div style=${{marginTop:4}}>${g.isNew?"✨ ":""}${g.card.name}</div></div>`)}
+  </div>
+  <button className="act" onClick=${onClose}>Забрать</button>
+ </div>`;
+ const {card,isNew}=got[step];
+ const last=step===got.length-1;
+ return html`<div className="over" role="dialog" aria-label=${card.name}>
+  ${card.r===5&&html`<${Confetti} key=${step}/>`}
+  <${Badge} r=${card.r}/>
+  <div className="full pop" key=${step}><${Face} card=${card}/></div>
+  <div className="name">${card.name} <small>${card.num}</small></div>
+  <div style=${{fontWeight:800,fontSize:13}}>${isNew?"✨ Новая карта в коллекции!":"Повторка"}${got.length>1?` · ${step+1}/${got.length}`:""}</div>
+  <button className="act" onClick=${()=>got.length===1?onClose():setStep(step+1)}>${got.length===1?"Забрать":last?"Показать все":"Дальше →"}</button>
+ </div>`;
+}
+
+function App(){
+ const [s,setS]=useState(load);
+ const [tab,setTab]=useState("banner");
+ const [got,setGot]=useState(null);
+ const [view,setView]=useState(null);
+ const [ask,setAsk]=useState(false);
+ useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}},[s]);
+ const total=CARDS.filter(c=>s.owned[c.id]).length;
+ const spin=n=>{if(got||s.spins<n)return;const res=roll(s,n);setS(res.state);setGot(res.got)};
+ return html`<div className="app">
+  ${[[4,12,16],[88,8,22],[93,55,14],[2,68,20],[80,82,18]].map(([x,y,z],i)=>html`<span key=${i} className="tw" aria-hidden="true" style=${{left:x+"%",top:y+"%",fontSize:z,animationDelay:i*.4+"s"}}>${i%2?"♡":"✦"}</span>`)}
+  <div className="top">
+   <div className="pill">🎟 Круток: ${s.spins}</div>
+   <button className="pill gift" onClick=${()=>setS({...s,spins:s.spins+5})}>🎁 +5 бонусных круток</button>
+  </div>
+
+  ${tab==="banner"&&html`<main>
+   <div className="banner">
+    <h1><span className="logo">BRATZ GACHA</span><br/><span className="sub">ВАЙФУ-КОЛЛЕКЦИЯ</span></h1>
+    <div className="fan">${[6,9,7].map(i=>html`<div key=${i}><${Face} card=${CARDS[i]}/></div>`)}</div>
+    <p style=${{fontWeight:900,marginTop:22,textShadow:"0 1px 5px #5a0848"}}>✦ Собрано ${total} из 14 ✦</p>
+   </div>
+   <div className="pity">Гарант Эпической или выше: через ${10-s.pity} кр.
+    <div className="bar"><i style=${{width:s.pity*10+"%"}}/></div>
+   </div>
+   <div className="pulls">
+    <button className="big" disabled=${s.spins<1} onClick=${()=>spin(1)}>Крутить x1<small>1 крутка</small></button>
+    <button className="big alt" disabled=${s.spins<5} onClick=${()=>spin(5)}>Крутить x5<small>5 круток</small></button>
+   </div>
+   ${s.spins<5&&html`<p className="note" style=${{textAlign:"center"}}>Мало круток? Заберите подарок вверху ♡</p>`}
+  </main>`}
+
+  ${tab==="coll"&&html`<main>
+   <h2>Моя коллекция (${total}/14)</h2>
+   <div className="grid">${CARDS.map(c=>{
+    const n=s.owned[c.id];
+    if(n)return html`<button className="cell" key=${c.id} onClick=${()=>setView(c)}><${Face} card=${c}/>${n>1&&html`<span className="cnt">×${n}</span>`}<div style=${{marginTop:4}}>${c.name}</div></button>`;
+    return html`<div className="cell" key=${c.id}><div className=${"card back"+(c.r===5?" sec":"")} style=${{"--c":"#fff"}} role="img" aria-label=${c.r===5?"Секретная карта закрыта":"Карта не выбита"}>${c.r===5?"🔒":"?"}</div><div style=${{marginTop:4}}>${c.r===5?"??? Секрет":c.num}</div></div>`;
+   })}</div>
+   <button className="link" onClick=${()=>{if(ask){setS(START);setAsk(false)}else setAsk(true)}}>${ask?"Точно? Нажмите ещё раз, чтобы стереть всё":"Начать заново"}</button>
+  </main>`}
+
+  ${tab==="odds"&&html`<main>
+   <h2>Шансы и состав</h2>
+   ${CARDS.slice(0,10).map(c=>{
+    const same=CARDS.filter(x=>x.r===c.r).length;
+    return html`<div className="row" key=${c.id} style=${{"--c":R[c.r].c}}><div>${c.num} ${c.name}<small>${R[c.r].n} (${R[c.r].e})</small></div><span>≈ ${(R[c.r].p/same).toFixed(same===3?1:same===2&&R[c.r].p%2?1:0).replace(".",",")}%<small>редкость ${R[c.r].p}%</small></span></div>`;
+   })}
+   <div className="row" style=${{"--c":"#e8b93c"}}><div>🔒 Секретные карты<small>Secret Rare</small></div><span>3%</span></div>
+   <p className="note">Каждая 10-я крутка без Эпической или выше гарантированно даёт карту не ниже Эпической. Внутри одной редкости невыбитая карта выпадает с весом в 4 раза больше повторки, поэтому шанс отдельной карты указан примерно.</p>
+  </main>`}
+
+  <nav className="tabs">
+   ${[["banner","✦ Баннер"],["coll",`♥ Моя коллекция (${total}/14)`],["odds","★ Шансы и состав"]].map(([k,l])=>html`<button key=${k} aria-current=${tab===k?"page":undefined} onClick=${()=>{setTab(k);setAsk(false);window.scrollTo(0,0)}}>${l}</button>`)}
+  </nav>
+
+  ${got&&html`<${Pull} got=${got} onClose=${()=>setGot(null)}/>`}
+  ${view&&html`<div className="over" role="dialog" aria-label=${view.name} onClick=${()=>setView(null)}>
+   <${Badge} r=${view.r}/>
+   <div className="full pop"><${Face} card=${view}/></div>
+   <div className="name">${view.name} <small>${view.num}</small></div>
+   <button className="act">Закрыть</button>
+  </div>`}
+ </div>`;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+</script>
+</body>
+</html>
